@@ -1,6 +1,8 @@
 import { useState, useCallback, useEffect } from 'react';
 import { Chat, Message } from '@/types/chat';
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 const generateId = () => crypto.randomUUID();
 
 const generateTitle = (message: string): string => {
@@ -20,7 +22,7 @@ export function useChat() {
   useEffect(() => {
     const fetchSessions = async () => {
       try {
-        const response = await fetch('/api/chat/sessions');
+        const response = await fetch(`${API_URL}/api/chat/sessions`);
         if (!response.ok) throw new Error('Failed to fetch sessions');
         const data = await response.json();
         const mappedChats: Chat[] = data.map((session: any) => ({
@@ -47,7 +49,7 @@ export function useChat() {
     if (chat && chat.messages.length === 0) {
       setIsLoading(true);
       try {
-        const response = await fetch(`/api/chat/history/${chatId}`);
+        const response = await fetch(`${API_URL}/api/chat/history/${chatId}`);
         if (!response.ok) throw new Error('Failed to fetch history');
         const data = await response.json();
         const mappedMessages: Message[] = data.map((msg: any) => ({
@@ -94,7 +96,7 @@ export function useChat() {
 
   const deleteChat = useCallback(async (chatId: string) => {
     try {
-      const response = await fetch(`/api/chat/session/${chatId}`, {
+      const response = await fetch(`${API_URL}/api/chat/session/${chatId}`, {
         method: 'DELETE',
       });
       if (!response.ok) throw new Error('Failed to delete session');
@@ -155,7 +157,7 @@ export function useChat() {
     setError(null);
 
     try {
-      const response = await fetch('/api/chat/', {
+      const response = await fetch(`${API_URL}/api/chat/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
