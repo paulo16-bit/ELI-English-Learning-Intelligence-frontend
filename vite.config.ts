@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => ({
     },
     proxy: {
       '/api': {
-        target: process.env.VITE_API_URL || 'http://localhost:8000',
+        target: 'https://eli-english-learning-intelligence-backend.onrender.com',
         changeOrigin: true,
       },
     },
